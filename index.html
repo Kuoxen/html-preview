@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人工智能发展时间轴 1956-2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* 时间轴线 */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                #3b82f6 5%, 
+                #8b5cf6 50%, 
+                #ec4899 95%, 
+                transparent 100%);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 30px;
+            }
+        }
+        
+        /* 时间节点 */
+        .timeline-node {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-node:hover .node-dot {
+            transform: scale(1.5);
+            box-shadow: 0 0 30px currentColor;
+        }
+        
+        .node-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+            z-index: 10;
+            border: 3px solid #0a0a0f;
+        }
+        
+        @media (max-width: 768px) {
+            .node-dot {
+                left: 30px;
+            }
+        }
+        
+        /* 时代颜色 */
+        .era-symbolism { color: #f59e0b; }
+        .era-statistical { color: #10b981; }
+        .era-deep { color: #3b82f6; }
+        .era-llm { color: #8b5cf6; }
+        .era-agent { color: #ec4899; }
+        .era-edge { color: #f43f5e; }
+        
+        .bg-symbolism { background: #f59e0b; }
+        .bg-statistical { background: #10b981; }
+        .bg-deep { background: #3b82f6; }
+        .bg-llm { background: #8b5cf6; }
+        .bg-agent { background: #ec4899; }
+        .bg-edge { background: #f43f5e; }
+        
+        /* 卡片样式 */
+        .event-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .event-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: currentColor;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* 滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        
+        /* 连接线 */
+        .connector {
+            position: absolute;
+            height: 2px;
+            background: currentColor;
+            opacity: 0.3;
+            top: 50%;
+        }
+        
+        @media (min-width: 769px) {
+            .left-side .connector {
+                right: -40px;
+                width: 40px;
+            }
+            .right-side .connector {
+                left: -40px;
+                width: 40px;
+            }
+        }
+        
+        /* 时代标签 */
+        .era-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 1px solid currentColor;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        /* 渐变文字 */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- 头部 -->
+    <header class="relative z-20 py-20 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 gradient-text tracking-tight">
+                AI Evolution
+            </h1>
+            <p class="text-xl text-gray-400 mb-4">人工智能发展时间轴</p>
+            <p class="text-sm text-gray-500 font-mono">1956 — 2026</p>
+            
+            <!-- 时代图例 -->
+            <div class="flex flex-wrap justify-center gap-3 mt-8 text-xs">
+                <span class="era-badge era-symbolism">符号主义 1956-1989</span>
+                <span class="era-badge era-statistical">统计学习 1989-2012</span>
+                <span class="era-badge era-deep">深度学习 2012-2017</span>
+                <span class="era-badge era-llm">大模型 2018-Now</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 时间轴主体 -->
+    <main class="relative max-w-6xl mx-auto px-4 pb-32">
+        <div class="timeline-line"></div>
+        
+        <div id="timeline-container" class="space-y-12 md:space-y-24">
+            <!-- 时间轴项目将通过JS生成 -->
+        </div>
+    </main>
+
+    <script>
+        const timelineData = [
+            {
+                year: "1956",
+                title: "达特茅斯会议",
+                desc: "\"人工智能\"术语正式诞生，AI作为独立学科的起点",
+                era: "symbolism",
+                side: "left"
+            },
+            {
+                year: "1965",
+                title: "DENDRAL专家系统",
+                desc: "符号主义巅峰，首个基于规则的知识推理系统，开启专家系统时代",
+                era: "symbolism",
+                side: "right"
+            },
+            {
+                year: "1989",
+                title: "LeNet卷积神经网络",
+                desc: "LeCun开发，首个成功的深度学习应用，用于手写数字识别，CNN架构雏形",
+                era: "statistical",
+                side: "left"
+            },
+            {
+                year: "1995",
+                title: "支持向量机SVM",
+                desc: "Vapnik提出，统计学习理论巅峰，核方法成为主流分类技术",
+                era: "statistical",
+                side: "right"
+            },
+            {
+                year: "1997",
+                title: "深蓝击败卡斯帕罗夫",
+                desc: "IBM深蓝通过符号搜索+评估函数的暴力美学，首次击败国际象棋世界冠军",
+                era: "statistical",
+                side: "left"
+            },
+            {
+                year: "2012",
+                title: "AlexNet",
+                desc: "ImageNet竞赛碾压式胜利，GPU训练+ReLU+Dropout，开启深度学习革命",
+                era: "deep",
+                side: "right",
+                highlight: true
+            },
+            {
+                year: "2014",
+                title: "生成对抗网络GAN",
+                desc: "Goodfellow提出，生成模型新范式，\"伪造者\"与\"鉴别者\"的博弈",
+                era: "deep",
+                side: "left"
+            },
+            {
+                year: "2015",
+                title: "ResNet",
+                desc: "何恺明提出残差连接，解决梯度消失问题，152层网络可训练，\"更深\"成为可能",
+                era: "deep",
+                side: "right"
+            },
+            {
+                year: "2016",
+                title: "AlphaGo击败李世石",
+                desc: "DeepMind开发，强化学习+蒙特卡洛树搜索+深度网络，认知智能重大突破",
+                era: "deep",
+                side: "left",
+                highlight: true
+            },
+            {
+                year: "2017",
+                title: "Transformer架构",
+                desc: "\"Attention is All You Need\"，自注意力机制取代RNN/CNN，为LLM奠定关键基础",
+                era: "deep",
+                side: "right",
+                highlight: true
+            },
+            {
+                year: "2018",
+                title: "BERT",
+                desc: "Google发布双向编码器预训练模型，NLP进入\"预训练+微调\"时代",
+                era: "llm",
+                side: "left"
+            },
+            {
+                year: "2018",
+                title: "GPT-1",
+                desc: "OpenAI发布生成式预训练Transformer，确立\"无监督预训练+有监督微调\"范式",
+                era: "llm",
+                side: "right"
+            },
+            {
+                year: "2019",
+                title: "GPT-2",
+                desc: "15亿参数，证明大规模生成模型的零样本能力，因\"太危险\"暂缓完整开源",
+                era: "llm",
+                side: "left"
+            },
+            {
+                year: "2020",
+                title: "GPT-3",
+                desc: "1750亿参数，涌现能力(Emergence)显现：上下文学习、指令遵循，开启提示工程时代",
+                era: "llm",
+                side: "right",
+                highlight: true
+            },
+            {
+                year: "2022",
+                title: "ChatGPT",
+                desc: "消费级AI的iPhone时刻，RLHF对齐技术实现对话能力质变，引发全球AI应用热潮",
+                era: "llm",
+                side: "left",
+                highlight: true
+            },
+            {
+                year: "2023.10",
+                title: "DALL-E 3",
+                desc: "文生图质量逼近专业级，AI图像生成进入商业化成熟阶段",
+                era: "llm",
+                side: "right"
+            },
+            {
+                year: "2024.02",
+                title: "Sora",
+                desc: "OpenAI发布文生视频模型，60秒连贯视频生成，世界模型雏形显现",
+                era: "llm",
+                side: "left",
+                highlight: true
+            },
+            {
+                year: "2025.01",
+                title: "DeepSeek-R1",
+                desc: "开源推理模型，o1级别性能但成本极低，MIT许可证，推动推理能力民主化，引发全球关注",
+                era: "llm",
+                side: "right",
+                highlight: true
+            },            
+            {
+                year: "2026.02",
+                title: "SeeDance 2.0",
+                desc: "支持文本、图像、音频、视频输入，实现多镜头一致性与电影级运镜控制，SOTA级的视频生成模型",
+                era: "llm",
+                side: "right",
+                current: true
+            }
+        ];
+
+        const container = document.getElementById('timeline-container');
+        
+        timelineData.forEach((item, index) => {
+            const node = document.createElement('div');
+            node.className = `timeline-node flex flex-col md:flex-row items-center w-full ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`;
+            
+            const isLeft = index % 2 === 0;
+            const eraColor = {
+                symbolism: '#f59e0b',
+                statistical: '#10b981',
+                deep: '#3b82f6',
+                llm: '#8b5cf6',
+                agent: '#ec4899',
+                edge: '#f43f5e'
+            }[item.era];
+            
+            const highlightClass = item.highlight ? 'border-2 border-current shadow-lg shadow-current/20' : '';
+            const currentClass = item.current ? 'ring-2 ring-white ring-offset-2 ring-offset-black animate-pulse' : '';
+            
+            node.innerHTML = `
+                <!-- 左侧/右侧内容 -->
+                <div class="w-full md:w-5/12 ${isLeft ? 'md:text-right md:pr-12' : 'md:text-left md:pl-12'} mb-4 md:mb-0 ${isLeft ? 'left-side' : 'right-side'} relative">
+                    <div class="event-card p-6 rounded-xl ${highlightClass} ${currentClass} era-${item.era}" style="color: ${eraColor}">
+                        <div class="connector hidden md:block"></div>
+                        <div class="flex items-center gap-2 mb-2 ${isLeft ? 'md:justify-end' : ''}">
+                            <span class="font-mono text-2xl font-bold">${item.year}</span>
+                            ${item.current ? '<span class="text-xs bg-white text-black px-2 py-1 rounded font-bold">NOW</span>' : ''}
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white">${item.title}</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">${item.desc}</p>
+                    </div>
+                </div>
+                
+                <!-- 中间节点 -->
+                <div class="relative w-full md:w-2/12 flex justify-center py-4 md:py-0">
+                    <div class="node-dot bg-${item.era}" style="background-color: ${eraColor}; box-shadow: 0 0 20px ${eraColor}80;"></div>
+                </div>
+                
+                <!-- 另一侧占位 -->
+                <div class="w-full md:w-5/12 ${isLeft ? 'md:pl-12' : 'md:pr-12'} hidden md:block"></div>
+            `;
+            
+            // 移动端调整
+            if (window.innerWidth < 768) {
+                node.innerHTML = `
+                    <div class="relative w-full pl-16">
+                        <div class="node-dot bg-${item.era}" style="background-color: ${eraColor}; left: 30px; box-shadow: 0 0 20px ${eraColor}80;"></div>
+                        <div class="event-card p-5 rounded-xl ${highlightClass} ${currentClass} era-${item.era}" style="color: ${eraColor}; border-left: 3px solid ${eraColor};">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="font-mono text-xl font-bold text-white">${item.year}</span>
+                                ${item.current ? '<span class="text-xs bg-white text-black px-2 py-1 rounded font-bold">NOW</span>' : ''}
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-white">${item.title}</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.appendChild(node);
+        });
+
+        // 滚动动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.timeline-node').forEach(node => {
+            node.style.opacity = '0';
+            observer.observe(node);
+        });
+
+        // 响应式重绘
+        window.addEventListener('resize', () => {
+            location.reload();
+        });
+    </script>
+</body>
+</html>
